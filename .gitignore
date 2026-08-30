@@ -1,0 +1,39 @@
+# Credentials and local runtime configuration
+.env
+.env.*
+*.key
+*.pem
+*credential*
+*secret*
+
+# Python and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated experiments and large artifacts
+favor/runs/
+favor/log/
+favor/logs/
+results/
+outputs/
+mlruns/
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.parquet
+*.feather
+*.pkl
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/

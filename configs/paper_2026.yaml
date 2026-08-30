@@ -1,0 +1,64 @@
+name: paper_2026
+description: Published-method configuration from FaVOR_ACL_EMNLP_Paper.pdf, Appendix D.
+source: FaVOR_ACL_EMNLP_Paper.pdf, Tables 6–9
+
+# These temperatures are already fixed in the corresponding paper-facing
+# agents. They are recorded here as release metadata, not dynamically injected.
+agent_temperatures:
+  hypothesis: 0.9
+  observation: 0.7
+  formula: 0.7
+  validation: 0.1
+
+config:
+  data_split:
+    train_start: "2022-01-01"
+    train_end: "2023-12-31"
+    val_start: "2024-01-01"
+    val_end: "2024-12-31"
+    test_start: "2025-01-01"
+    test_end: "2025-12-31"
+  stage1:
+    refine_rounds: 5
+  stage2:
+    n_quantiles: 5
+    monotonicity_threshold: 0.8
+    partition_mode: within_date
+    require_full_quantiles: true
+  stage3:
+    strictness_grid:
+      q50: 0.5
+      q70: 0.7
+      q90: 0.9
+    use_random_grid: false
+    random_grid_steps: 3
+    monotonicity_threshold: 0.8
+    horizon_days: 7
+    use_hypothesis_horizon: false
+    selectivity_partition_mode: within_date
+    combination_pass_rate_threshold: 0.5
+    strict_cross_ticker_pass_rate: 0.7
+  stage4:
+    optimization_objective: calmar
+    optuna_execution_mode: native_qlib
+    require_native_qlib: true
+    threshold_min: 0.55
+    threshold_max: 0.95
+    combined_signal_q: 0.9
+    fixed_quantiles: [0.9]
+    horizon_days: 7
+    use_hypothesis_horizon: false
+    n_processes: 4
+    parallelize_combinations: true
+    n_trials: 20
+    native_strategy: topk_dropout
+    topk: 50
+    n_drop: 5
+    hold_thresh: 1
+    stop_loss_threshold: null
+    entry_confirm_rule: none
+  refinement:
+    enable_inner_loop: true
+    max_inner_iterations: 5
+    enable_outer_loop: true
+    max_outer_iterations: 3

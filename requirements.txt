@@ -1,0 +1,20 @@
+# Core runtime dependencies inferred from the executable FaVOR import graph.
+# Pin exact versions in a future reproduced-environment lock file.
+numpy
+pandas
+polars
+pyqlib==0.9.7
+optuna
+openai
+pydantic
+pydantic-settings
+PyYAML
+Jinja2
+pyparsing
+dill
+filelock
+fuzzywuzzy
+python-Levenshtein
+scipy
+joblib
+tqdm
